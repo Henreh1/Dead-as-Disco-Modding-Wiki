@@ -1,0 +1,44 @@
+name: Wiki CI
+
+# Give the wiki a once over before we merge anything.
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# If someone's pushed another fix whilst we're still checking
+# the previous one, we can probably give up on the previous one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Wiki checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26.x"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      # Would be a bit unfortunate if we merged a guide
+      # that broke the entire website.
+      - name: Build the wiki
+        run: npm run build
