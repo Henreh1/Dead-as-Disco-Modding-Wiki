@@ -1,5 +1,7 @@
 # Dead as Disco Modding Wiki
 
+**[Visit the Dead as Disco Modding Wiki](https://henreh1.github.io/Dead-as-Disco-Modding-Wiki/)**
+
 A community-maintained wiki for Dead as Disco modding.
 
 Whether you're looking to install your first mod, have a crack at making
