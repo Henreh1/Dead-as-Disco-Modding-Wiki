@@ -1,0 +1,49 @@
+/* Let longer headings wrap in the table of contents. */
+.VPDocOutlineItem .outline-link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  padding-block: 6px;
+}
+
+.enlarge-image {
+  display: block;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+
+.image-viewer[open] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  max-width: calc(100vw - 16px);
+  margin: auto;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+
+.image-viewer::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.image-viewer a {
+  justify-self: start;
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.image-viewer img {
+  grid-column: 1 / -1;
+  max-width: min(90vw, calc(100vw - 40px));
+  max-height: 80dvh;
+  cursor: zoom-out;
+}
+
+.enlarge-image:focus-visible,
+.image-viewer :focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}

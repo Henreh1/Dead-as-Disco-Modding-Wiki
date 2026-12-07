@@ -10,6 +10,14 @@ export default defineConfig({
   base: "/Dead-as-Disco-Modding-Wiki/",
 
   themeConfig: {
+    // Some of these guides are going to be rather long.
+    // Let people jump straight to the bit they're interested in.
+    outline: [2, 4],
+
+    nav: [
+      { text: "Home", link: "/" },
+      { text: "Beginner's Guide", link: "/beginners-guide/" },
+    ],
     // Save people from having to trawl through the entire wiki.
     search: {
       provider: "local",
