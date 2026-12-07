@@ -1,0 +1,17 @@
+# Nobody needs a copy of everyone else's node_modules.
+node_modules/
+
+# VitePress builds and other shenanigans.
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Editor-specific bits and bobs.
+.vscode/
+.idea/
+
+# Logs.
+*.log
+
+# Windows and macOS being helpful.
+Thumbs.db
+.DS_Store

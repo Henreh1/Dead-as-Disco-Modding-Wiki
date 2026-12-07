@@ -1,0 +1,14 @@
+{
+  "name": "dead-as-disco-modding-wiki",
+  "private": true,
+  "description": "A community-maintained wiki for installing, creating and understanding Dead as Disco mods.",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}
