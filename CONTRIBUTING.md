@@ -212,13 +212,60 @@ Add search to the wiki
 
 All changes should go through a pull request.
 
-Please include a brief explanation of what you've changed and why.
+When you open one, GitHub will provide a template. Please fill in the
+relevant bits and remove anything that doesn't apply.
 
-If you've written a new guide, let us know whether you've tested the
-instructions yourself.
+If you're fixing a spelling mistake, I really don't need to know what
+version of Unreal Engine you're using.
+
+If you've written a new guide, please mention whether you've tested
+the instructions yourself and which versions of the game and associated
+tools you used, where relevant.
 
 If you've made visual changes to the website, a screenshot would be
 appreciated.
+
+## Reviews
+
+Pull requests normally require at least one approval from another
+contributor with write access before they can be merged into `main`.
+
+If you push further changes after getting approval, GitHub will dismiss
+the previous approval and someone will need to have another look.
+
+Please make sure any review comments have been addressed and conversations
+resolved before merging.
+
+### Automated checks
+
+Whenever you open or update a pull request, GitHub will automatically
+check the formatting and attempt to build the wiki.
+
+These checks need to pass before your changes can be merged.
+
+Your branch also needs to be up to date with `main`. If somebody else
+has merged something whilst you've been working on your changes,
+GitHub may ask you to update your branch.
+
+If something fails and you've no idea why, feel free to ask for help.
+
+### Overriding reviews
+
+As the repository owner, I can override the review requirement if
+necessary.
+
+I still have to go through a pull request and pass the automated checks,
+so at least there's something stopping me from breaking the website.
+
+## Publishing changes
+
+Once a pull request is merged into `main`, GitHub Actions will
+automatically build and publish the updated wiki.
+
+There's no need to upload anything manually or commit the generated
+website files.
+
+It may take a few minutes for your changes to appear on the live site.
 
 ## Found something that's wrong?
 
