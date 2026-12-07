@@ -14,3 +14,13 @@ Discord messages to find that one thing someone mentioned in passing.
 
 The wiki is currently under construction. Please excuse the mess whilst
 we get everything set up :D
+
+## Contributing
+
+Know something we don't? Spotted a mistake? Fancy writing a guide?
+
+Have a read through our [contributing guide](CONTRIBUTING.md) to find
+out how you can help.
+
+You don't need any programming experience to contribute to the
+documentation.
