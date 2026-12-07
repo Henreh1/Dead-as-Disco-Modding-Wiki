@@ -1,0 +1,6 @@
+# npm can look after its own files.
+package-lock.json
+
+# No point formatting any of the generated VitePress stuff.
+docs/.vitepress/cache/
+docs/.vitepress/dist/
