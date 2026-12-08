@@ -128,7 +128,7 @@ from Umamusume.
 
 Absolutely no particular reason why I've chosen this one.
 
-This is what's known as a **Charlie Replacer Mod**, or **CRM** for short.
+This is what's known as a **Charlie Replacement Mod**, or **CRM** for short.
 
 As the name suggests, these mods replace Charlie Disco with another
 character. In this instance, we'll also be replacing his name and
@@ -139,11 +139,12 @@ as him.
 
 You don't need to select her separately in the character selection menu.
 
-::: info Character replacements
-Some character mods add an entirely new character slot, allowing you
-to switch between characters without removing any mods.
+::: info Character Slot Mods
+Fancy keeping Charlie around? Character Slot Mods let you add extra
+characters to the selection menu.
 
-These work slightly differently, and we'll cover them separately.
+Have a look at [Types of Mods](/mod-types/#character-mods) for the
+difference between the two and what you'll need to install.
 :::
 
 ::: warning
@@ -427,7 +428,7 @@ Something gone horribly wrong? Here are a few things worth checking.
 
 ### The wrong character is appearing
 
-Check whether you've got another Charlie Replacer Mod installed.
+Check whether you've got another Charlie Replacement Mod installed.
 
 If multiple mods replace the same character, the game may load
 a different replacement from the one you were expecting.
