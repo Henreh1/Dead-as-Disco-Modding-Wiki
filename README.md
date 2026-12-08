@@ -1,6 +1,6 @@
 # Dead as Disco Modding Wiki
 
-**[Visit the Dead as Disco Modding Wiki](https://henreh1.github.io/Dead-as-Disco-Modding-Wiki/)**
+**[Visit the Dead as Disco Modding Wiki](https://discomodding.info/)**
 
 A community-maintained wiki for Dead as Disco modding.
 
