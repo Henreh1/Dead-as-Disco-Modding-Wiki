@@ -1,0 +1,8 @@
+# Either of us can review contributions to the wiki.
+* @Henreh1 @cartervanderstoep
+
+# I'll look after the website configuration and workflows.
+/.github/ @Henreh1
+/docs/.vitepress/ @Henreh1
+/package.json @Henreh1
+/package-lock.json @Henreh1
