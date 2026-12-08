@@ -17,8 +17,11 @@ features:
 
   - title: Troubleshooting
     details: Something gone horribly wrong? Have a look through some common issues and their solutions.
+    link: /beginners-guide/#troubleshooting
+    linkText: Common issues
 ---
 
 ## External Links
 
-- [Contribute to the Wiki](https://github.com/Henreh1/Dead-as-Disco-Modding-Wiki)
+- [Dead as Disco on Nexus Mods](https://www.nexusmods.com/games/deadasdisco)
+- [Wiki Repository on GitHub](https://github.com/Henreh1/Dead-as-Disco-Modding-Wiki)

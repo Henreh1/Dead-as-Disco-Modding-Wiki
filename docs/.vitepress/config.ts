@@ -17,6 +17,19 @@ export default defineConfig({
     nav: [
       { text: "Home", link: "/" },
       { text: "Beginner's Guide", link: "/beginners-guide/" },
+      { text: "Contributing", link: "/contributing/" },
+    ],
+
+    // We'll add more sections here as the wiki grows.
+    sidebar: [
+      {
+        text: "Getting Started",
+        items: [{ text: "Beginner's Guide", link: "/beginners-guide/" }],
+      },
+      {
+        text: "Community",
+        items: [{ text: "Contributing to the Wiki", link: "/contributing/" }],
+      },
     ],
     // Save people from having to trawl through the entire wiki.
     search: {
