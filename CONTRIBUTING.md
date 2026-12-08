@@ -133,16 +133,79 @@ see what you've managed to break in real time.
 ```text
 docs/
 ├── .vitepress/
-│   └── config.ts
+│   ├── config.ts
+│   └── theme/
+│       ├── index.ts
+│       └── style.css
+├── beginners-guide/
+│   ├── images/
+│   └── index.md
+├── contributing/
+│   └── index.md
 └── index.md
 ```
 
-- `docs/` contains the documentation.
-- `docs/index.md` is the homepage.
-- `docs/.vitepress/` contains the website configuration.
-- `docs/.vitepress/config.ts` controls things such as navigation and search.
+The homepage lives in `docs/index.md`.
 
-We'll expand this section as the wiki grows.
+The website configuration, including navigation, search and the
+sidebar, lives in `docs/.vitepress/config.ts`.
+
+The `theme` directory contains our custom styling and functionality,
+such as the ability to enlarge screenshots.
+
+### Adding a guide
+
+Each guide should have its own directory inside `docs/` containing
+an `index.md` file.
+
+If your guide includes screenshots, create an `images` directory
+alongside it.
+
+Have a look at `docs/beginners-guide/` if you'd like an example of
+how we've organised things.
+
+Please use lowercase filenames and separate words with hyphens
+where possible.
+
+For example:
+
+- `creating-mods-folder.png`
+- `extracting-game-files.png`
+- `configuring-unreal-engine.png`
+
+This makes things considerably easier to find than having 47 files
+called some variation of `Screenshot (1).png`.
+
+Once you've written your guide, remember to add it to the sidebar
+in `docs/.vitepress/config.ts`.
+
+### Guide authors
+
+Please include your name at the bottom of any guides you've written.
+
+You're welcome to link to your GitHub profile, Nexus Mods profile
+or wherever else people can find your work.
+
+For example:
+
+```md
+***
+
+_Written by [Henreh](https://github.com/Henreh1)_
+```
+
+If multiple people contributed to a guide, make sure they're
+credited as well.
+
+### Updating these guidelines
+
+The contributing page on the wiki pulls its contents directly from
+`CONTRIBUTING.md` in the root of the repository.
+
+If you're updating these guidelines, edit that file.
+
+This saves us having to maintain two copies of the same thing and
+inevitably forgetting to update one of them.
 
 ## Useful commands
 
