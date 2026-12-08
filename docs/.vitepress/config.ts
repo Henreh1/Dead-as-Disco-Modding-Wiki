@@ -24,7 +24,10 @@ export default defineConfig({
     sidebar: [
       {
         text: "Getting Started",
-        items: [{ text: "Beginner's Guide", link: "/beginners-guide/" }],
+        items: [
+          { text: "Beginner's Guide", link: "/beginners-guide/" },
+          { text: "Types of Mods", link: "/mod-types/" },
+        ],
       },
       {
         text: "Community",
