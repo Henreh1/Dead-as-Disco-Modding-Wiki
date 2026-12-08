@@ -5,7 +5,11 @@ export default defineConfig({
   title: "Dead as Disco Modding Wiki",
   description: "Community guides and resources for Dead as Disco modding.",
 
+  head: [["link", { rel: "icon", href: "/favicon.ico" }]],
+
   themeConfig: {
+    logo: "/logo.png",
+
     // Some of these guides are going to be rather long.
     // Let people jump straight to the bit they're interested in.
     outline: [2, 4],
