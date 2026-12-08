@@ -46,7 +46,7 @@ As you can see below, Charlie still gets to keep his spot.
 
 _Screenshot courtesy of [Bronze_tito](https://www.nexusmods.com/profile/bronzetito?gameId=7897)._
 
-::: important Requirements
+::: info Requirements
 You'll need to install [DHedge's Character Slots Loader](https://www.nexusmods.com/deadasdisco/mods/965)
 and UE4SS to use Character Slot Mods.
 
