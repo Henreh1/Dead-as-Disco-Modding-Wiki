@@ -28,6 +28,7 @@ You don't need any programming experience to contribute to the
 documentation.
 
 ## Current Maintainers Per Discord Usernames
+
 Me writing this slop (Henreh.)
 bronze_tito
 drachentamer
