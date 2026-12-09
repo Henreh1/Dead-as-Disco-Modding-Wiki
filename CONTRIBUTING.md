@@ -310,6 +310,27 @@ Your branch also needs to be up to date with `main`. If somebody else
 has merged something whilst you've been working on your changes,
 GitHub may ask you to update your branch.
 
+#### Automatic formatting
+
+If you've forgotten a blank line somewhere or Prettier has taken
+issue with your entirely reasonable choice of formatting, don't panic.
+
+We've set up a workflow to automatically tidy things up where possible.
+
+If you're working on a branch in this repository, you may notice
+`github-actions[bot]` making a commit to your pull request.
+That's just Prettier doing its thing.
+
+If you're working from a fork, the bot can't push changes to your
+branch. Instead, it'll provide a downloadable patch containing
+the formatting changes.
+
+You can also run `npm run format` locally if you've already got
+the wiki set up on your computer.
+
+Occasionally, one of us will need to approve the automated checks
+before they can run again.
+
 If something fails and you've no idea why, feel free to ask for help.
 
 ### Overriding reviews
