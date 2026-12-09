@@ -1,0 +1,121 @@
+name: Format pull requests
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prettier-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Run Prettier
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+
+    steps:
+      # We want to format the contributor's branch, including any web edits.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26.x"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Format the wiki
+        run: ./node_modules/.bin/prettier --write .
+
+      - name: Check what changed
+        id: diff
+        run: |
+          git diff --binary > "$RUNNER_TEMP/prettier.patch"
+          if [ -s "$RUNNER_TEMP/prettier.patch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save the formatting changes
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: prettier-fixes
+          path: ${{ runner.temp }}/prettier.patch
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+      - name: Explain how to apply the patch
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          For branches in this repository, the next job will try to commit the fixes.
+
+          If you're working from a fork, download and extract the `prettier-fixes`
+          artifact. Run `git apply path/to/prettier.patch` from your checkout,
+          check the changes, then commit and push them to your branch.
+
+          You can also run `npm ci` and `npm run format` locally.
+          EOF
+
+  commit:
+    name: Commit formatting fixes
+    needs: format
+    if: >-
+      needs.format.outputs.changed == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref != 'main' &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # Keep npm and the contributor's code out of the job with write access.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: prettier-fixes
+          path: ${{ runner.temp }}/formatting
+
+      - name: Commit the fixes to the pull request
+        env:
+          BRANCH: ${{ github.head_ref }}
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          ref="refs/heads/$BRANCH"
+          git check-ref-format "$ref"
+
+          # Someone might have pushed another edit whilst Prettier was running.
+          current=$(git ls-remote --heads origin "$ref" | cut -f1)
+          if [ "$current" != "$EXPECTED" ]; then
+            echo "The branch has changed or been deleted. Skipping this commit."
+            exit 0
+          fi
+
+          git apply --index "$RUNNER_TEMP/formatting/prettier.patch"
+
+          if ! git diff --cached --quiet -- .github/workflows/; then
+            echo "::warning::The patch changes a workflow. Please apply the prettier-fixes patch manually."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fix formatting with Prettier"
+          git push origin "HEAD:$ref"
+
+          echo 'Formatting fixes pushed. If GitHub asks, approve the workflows on the PR so Wiki checks can run again.' >> "$GITHUB_STEP_SUMMARY"
